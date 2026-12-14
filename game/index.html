@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — a dawn-lake fishing day</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="lake" width="1280" height="720"></canvas>
+
+  <header id="hud">
+    <div class="brand">🏮 Lantern Tide</div>
+    <div class="pill" id="hud-clock">🌅 05:30 · Dawn</div>
+    <div class="pill" id="hud-coins">🪙 0</div>
+    <div class="pill" id="hud-caught">🎣 Caught 0</div>
+    <div class="pill" id="hud-gear">Rod I · Bait I</div>
+    <div class="pill seed">Seed <span id="hud-seed">7</span>
+      <input id="seed-input" size="5" aria-label="Seed" placeholder="seed">
+      <button id="seed-apply">↻</button>
+    </div>
+    <div class="pill btns">
+      <button id="btn-log">📖 Log (L)</button>
+      <button id="btn-shop">🛒 Shop (B)</button>
+      <button id="btn-mute">🔊 (M)</button>
+      <button id="btn-help">? Help</button>
+    </div>
+  </header>
+
+  <div id="banner" class="hidden"></div>
+  <div id="hint">Move mouse to aim · hold <b>Space / mouse</b> to charge, release to cast</div>
+
+  <section id="catch-card" class="panel hidden" aria-live="polite">
+    <div class="rarity" id="catch-rarity">RARE</div>
+    <canvas id="catch-art" width="300" height="150"></canvas>
+    <h2 id="catch-name">Lantern Catfish</h2>
+    <p id="catch-stats">2.4 kg · 61 cm</p>
+    <p id="catch-value">Worth 🪙 86</p>
+    <p id="catch-note"></p>
+    <button id="catch-keep" class="big">Keep it (Space)</button>
+  </section>
+
+  <section id="side-panel" class="panel hidden">
+    <div class="tabs">
+      <button id="tab-log" class="tab active">📖 Catch Log</button>
+      <button id="tab-shop" class="tab">🛒 Tackle Shop</button>
+      <button id="panel-close">✕</button>
+    </div>
+    <div id="panel-body"></div>
+  </section>
+
+  <section id="help" class="panel hidden">
+    <h2>How to fish Lantern Tide</h2>
+    <ul>
+      <li><b>Aim</b> with the mouse (or ← →). <b>Hold</b> Space / mouse to charge the cast, <b>release</b> to throw. Farther casts reach deeper, rarer water.</li>
+      <li>Watch the bobber. Small dips are nibbles — wait for the <b>!</b> and the splash, then press <b>Space / click</b> fast to hook. Perfect hooks tire the fish.</li>
+      <li><b>Hold</b> to reel, <b>release</b> to ease off. Keep the tension needle in the green: red too long snaps the line, slack too long lets it slip away.</li>
+      <li>Sell your catch and buy better rod, line, bait and lantern in the shop (<b>B</b>). Check the species log with <b>L</b>.</li>
+      <li>The day runs dawn → dusk. Different fish bite at different hours; a brighter lantern wakes the rare ones at dusk.</li>
+      <li><b>M</b> mute · <b>R</b> new day · <b>P</b> pause. Same seed = same lake.</li>
+    </ul>
+    <button id="help-close" class="big">Back to the dock</button>
+  </section>
+
+  <section id="dayend" class="panel hidden">
+    <h2>🌇 The lanterns come on</h2>
+    <div id="dayend-body"></div>
+    <button id="dayend-restart" class="big">Fish another dawn (R)</button>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
